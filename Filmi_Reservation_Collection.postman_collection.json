@@ -1,0 +1,246 @@
+{
+  "info": {
+    "name": "Filmi - Reservation & Paiement Microservices",
+    "description": "Collection pour tester les fonctionnalités du microservice réservation et paiement (Evaluation 02 Mai)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "0. Lire toutes les Réservations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8060/reservation-service/api/reservations",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8060",
+          "path": [
+            "reservation-service",
+            "api",
+            "reservations"
+          ]
+        },
+        "description": "Retourne la liste complète de toutes les réservations en passant par l'API Gateway."
+      },
+      "response": []
+    },
+    {
+      "name": "1. Créer une Réservation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomClient\": \"Ben Mabrouk\",\n  \"filmId\": 12,\n  \"montant\": 25.50\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8060/reservation-service/api/reservations",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8060",
+          "path": [
+            "reservation-service",
+            "api",
+            "reservations"
+          ]
+        },
+        "description": "Crée une nouvelle réservation (Statut généré : EN_ATTENTE)."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Confirmer la Réservation (Asynchrone RabbitMQ)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8060/reservation-service/api/reservations/1/confirmer",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8060",
+          "path": [
+            "reservation-service",
+            "api",
+            "reservations",
+            "1",
+            "confirmer"
+          ]
+        },
+        "description": "Confirme la réservation (Statut: CONFIRMEE) et envoie un événement asynchrone dans RabbitMQ."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Payer la Réservation (Synchrone NestJS)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reservationId\": 1,\n  \"montant\": 25.50\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/paiements",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "paiements"
+          ]
+        },
+        "description": "Appel synchrone vers le backend NestJS pour valider le paiement d'une réservation."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Annuler la Réservation (Soft Delete)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8060/reservation-service/api/reservations/1/annuler",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8060",
+          "path": [
+            "reservation-service",
+            "api",
+            "reservations",
+            "1",
+            "annuler"
+          ]
+        },
+        "description": "Mise à jour du statut vers ANNULEE sans suppression physique."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Mettre à jour une Réservation (Update)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomClient\": \"Ali Riahi\",\n  \"filmId\": 99,\n  \"montant\": 50.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8060/reservation-service/api/reservations/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8060",
+          "path": [
+            "reservation-service",
+            "api",
+            "reservations",
+            "1"
+          ]
+        },
+        "description": "Modifie les informations de la réservation comme le client, le film ou le montant."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Supprimer la Réservation Définitivement (Hard Delete)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8060/reservation-service/api/reservations/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8060",
+          "path": [
+            "reservation-service",
+            "api",
+            "reservations",
+            "1"
+          ]
+        },
+        "description": "Supprime physiquement complètement la réservation de la base de données."
+      },
+      "response": []
+    },
+    {
+      "name": "7. Feature Avancée : Historique par ID Film",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8060/reservation-service/api/reservations/film/12",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8060",
+          "path": [
+            "reservation-service",
+            "api",
+            "reservations",
+            "film",
+            "12"
+          ]
+        },
+        "description": "Récupère toutes les réservations associées à un ID unique de film spécifique pour les statistiques métriques."
+      },
+      "response": []
+    },
+    {
+      "name": "Feature Avancée : Statistiques Films les Plus Visités",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8060/reservation-service/api/reservations/stats/mostVisitedFilms",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8060",
+          "path": [
+            "reservation-service",
+            "api",
+            "reservations",
+            "stats",
+            "mostVisitedFilms"
+          ]
+        },
+        "description": "Récupère les statistiques des films les plus visités selon le nombre de réservations."
+      },
+      "response": []
+    }
+  ]
+}
