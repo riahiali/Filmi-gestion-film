@@ -9,4 +9,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Intege
     
     // Advanced Feature: Find all reservations for a specific film
     List<Reservation> findByFilmId(Integer filmId);
+
+    List<Reservation> findBySpectateurId(Integer spectateurId);
+
+    List<Reservation> findBySeanceId(Integer seanceId);
 }

@@ -6,26 +6,43 @@ spring:
     name: api-gateway
   cloud:
     gateway:
+      discovery:
+        locator:
+          enabled: true
       routes:
-        - id: film-service
-          uri: lb://filmi
+        - id: auth-service
+          uri: lb://auth-service
           predicates:
-            - Path=/films,/films/**
+            - Path=/auth/**
+        - id: category-service
+          uri: lb://category-service
+          predicates:
+            - Path=/categories/**, /categories
+        - id: film-service
+          uri: lb://film-service
+          predicates:
+            - Path=/films/**, /films
+        - id: salle-service
+          uri: lb://salle-service
+          predicates:
+            - Path=/salles/**, /salles
+        - id: seance-service
+          uri: lb://seance-service
+          predicates:
+            - Path=/seances/**, /seances
         - id: reservation-service
           uri: lb://reservation-service
           predicates:
-            - Path=/reservation-service/**
-          filters:
-            - RewritePath=/reservation-service/(?<segment>.*), /$\\{segment}
+            - Path=/api/reservations/**, /api/reservations
         - id: paiement-service
           uri: lb://paiement-service
           predicates:
-            - Path=/api/paiements,/api/paiements/**
+            - Path=/api/paiements/**, /api/paiements
 
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
 
 management:
   endpoint:
@@ -34,4 +51,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: gateway,health
+        include: gateway,health,info

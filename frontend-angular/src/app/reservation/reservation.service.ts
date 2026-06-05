@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ReservationService {
-  private apiUrl = 'http://localhost:8060/reservation-service/api/reservations';
+  private apiUrl = 'http://localhost:8060/api/reservations';
 
   constructor(private http: HttpClient) {}
 

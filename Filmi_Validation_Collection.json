@@ -1,0 +1,127 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Filmi Final Validation (Complete)",
+		"description": "Collection complète pour la validation finale. Inclut tous les CRUD et les fonctionnalités avancées de tous les microservices via l'API Gateway.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "01. Auth (Public)",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@filmi.tn\",\n    \"password\": \"password123\",\n    \"nom\": \"Admin\",\n    \"prenom\": \"Filmi\",\n    \"role\": \"ADMIN\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+					}
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"token\", jsonData.accessToken || jsonData.token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@filmi.tn\",\n    \"password\": \"password123\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+					}
+				}
+			]
+		},
+		{
+			"name": "02. Categories",
+			"item": [
+				{ "name": "Get All", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/categories", "host": ["{{baseUrl}}"], "path": ["categories"] } } },
+				{ "name": "Create", "request": { "method": "POST", "header": [], "body": { "mode": "raw", "raw": "{\"nom\": \"Action\", \"description\": \"Films d'action\"}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/categories", "host": ["{{baseUrl}}"], "path": ["categories"] } } },
+				{ "name": "Get By ID", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/categories/1", "host": ["{{baseUrl}}"], "path": ["categories", "1"] } } },
+				{ "name": "Update", "request": { "method": "PUT", "header": [], "body": { "mode": "raw", "raw": "{\"nom\": \"Action & Aventure\", \"description\": \"Films d'action et aventure\"}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/categories/1", "host": ["{{baseUrl}}"], "path": ["categories", "1"] } } },
+				{ "name": "Delete", "request": { "method": "DELETE", "header": [], "url": { "raw": "{{baseUrl}}/categories/1", "host": ["{{baseUrl}}"], "path": ["categories", "1"] } } }
+			]
+		},
+		{
+			"name": "03. Films",
+			"item": [
+				{ "name": "Get All", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/films", "host": ["{{baseUrl}}"], "path": ["films"] } } },
+				{ "name": "Create", "request": { "method": "POST", "header": [], "body": { "mode": "raw", "raw": "{\"titre\": \"Inception\", \"description\": \"Un film de Nolan\", \"duree\": 148, \"affiche\": \"inception.jpg\", \"dateSortie\": \"2010-07-16\", \"categorieId\": 1}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/films", "host": ["{{baseUrl}}"], "path": ["films"] } } },
+				{ "name": "Get By ID", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/films/1", "host": ["{{baseUrl}}"], "path": ["films", "1"] } } },
+				{ "name": "Update", "request": { "method": "PUT", "header": [], "body": { "mode": "raw", "raw": "{\"titre\": \"Inception (Updated)\", \"description\": \"Updated description\", \"duree\": 150, \"affiche\": \"inception_new.jpg\", \"dateSortie\": \"2010-07-16\", \"categorieId\": 1}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/films/1", "host": ["{{baseUrl}}"], "path": ["films", "1"] } } },
+				{ "name": "Delete", "request": { "method": "DELETE", "header": [], "url": { "raw": "{{baseUrl}}/films/1", "host": ["{{baseUrl}}"], "path": ["films", "1"] } } },
+				{ "name": "Get Film With Category (Feign)", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/films/1/with-category", "host": ["{{baseUrl}}"], "path": ["films", "1", "with-category"] } } },
+				{ "name": "Get Films By Category", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/films/category/1", "host": ["{{baseUrl}}"], "path": ["films", "category", "1"] } } },
+				{ "name": "Get Top Reserved Films (Advanced)", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/films/top-reserved", "host": ["{{baseUrl}}"], "path": ["films", "top-reserved"] } } }
+			]
+		},
+		{
+			"name": "04. Salles",
+			"item": [
+				{ "name": "Get All", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/salles", "host": ["{{baseUrl}}"], "path": ["salles"] } } },
+				{ "name": "Create", "request": { "method": "POST", "header": [], "body": { "mode": "raw", "raw": "{\"nom\": \"Salle IMAX\", \"capacite\": 150, \"typeSalle\": \"IMAX\", \"statut\": \"AVAILABLE\"}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/salles", "host": ["{{baseUrl}}"], "path": ["salles"] } } },
+				{ "name": "Get By ID", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/salles/1", "host": ["{{baseUrl}}"], "path": ["salles", "1"] } } },
+				{ "name": "Update", "request": { "method": "PUT", "header": [], "body": { "mode": "raw", "raw": "{\"nom\": \"Salle IMAX (Updated)\", \"capacite\": 160, \"typeSalle\": \"IMAX\", \"statut\": \"AVAILABLE\"}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/salles/1", "host": ["{{baseUrl}}"], "path": ["salles", "1"] } } },
+				{ "name": "Delete", "request": { "method": "DELETE", "header": [], "url": { "raw": "{{baseUrl}}/salles/1", "host": ["{{baseUrl}}"], "path": ["salles", "1"] } } },
+				{ "name": "Get Occupancy Rate (Advanced)", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/salles/1/occupation", "host": ["{{baseUrl}}"], "path": ["salles", "1", "occupation"] } } },
+				{ "name": "Get Available Salles", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/salles/disponibles", "host": ["{{baseUrl}}"], "path": ["salles", "disponibles"] } } }
+			]
+		},
+		{
+			"name": "05. Seances",
+			"item": [
+				{ "name": "Get All", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/seances", "host": ["{{baseUrl}}"], "path": ["seances"] } } },
+				{ "name": "Create", "request": { "method": "POST", "header": [], "body": { "mode": "raw", "raw": "{\"dateHeure\": \"2024-06-10T20:00:00\", \"prix\": 15.0, \"filmId\": 1, \"salleId\": 1}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/seances", "host": ["{{baseUrl}}"], "path": ["seances"] } } },
+				{ "name": "Get By ID", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/seances/1", "host": ["{{baseUrl}}"], "path": ["seances", "1"] } } },
+				{ "name": "Update", "request": { "method": "PUT", "header": [], "body": { "mode": "raw", "raw": "{\"dateHeure\": \"2024-06-10T21:00:00\", \"prix\": 18.0, \"filmId\": 1, \"salleId\": 1}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/seances/1", "host": ["{{baseUrl}}"], "path": ["seances", "1"] } } },
+				{ "name": "Delete", "request": { "method": "DELETE", "header": [], "url": { "raw": "{{baseUrl}}/seances/1", "host": ["{{baseUrl}}"], "path": ["seances", "1"] } } },
+				{ "name": "Get Upcoming Seances", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/seances/upcoming", "host": ["{{baseUrl}}"], "path": ["seances", "upcoming"] } } },
+				{ "name": "Get Revenue Estimation (Advanced)", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/seances/revenue-estimation", "host": ["{{baseUrl}}"], "path": ["seances", "revenue-estimation"] } } }
+			]
+		},
+		{
+			"name": "06. Reservations",
+			"item": [
+				{ "name": "Get All", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/reservations", "host": ["{{baseUrl}}"], "path": ["api", "reservations"] } } },
+				{ "name": "Create (RabbitMQ Trigger)", "request": { "method": "POST", "header": [], "body": { "mode": "raw", "raw": "{\"nomClient\": \"Ali\", \"filmId\": 1, \"seanceId\": 1, \"spectateurId\": 1, \"nombrePlaces\": 2, \"montant\": 30.0}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/api/reservations", "host": ["{{baseUrl}}"], "path": ["api", "reservations"] } } },
+				{ "name": "Get By Film", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/reservations/film/1", "host": ["{{baseUrl}}"], "path": ["api", "reservations", "film", "1"] } } },
+				{ "name": "Confirm Reservation", "request": { "method": "PUT", "header": [], "url": { "raw": "{{baseUrl}}/api/reservations/1/confirmer", "host": ["{{baseUrl}}"], "path": ["api", "reservations", "1", "confirmer"] } } },
+				{ "name": "Annuler Reservation", "request": { "method": "PUT", "header": [], "url": { "raw": "{{baseUrl}}/api/reservations/1/annuler", "host": ["{{baseUrl}}"], "path": ["api", "reservations", "1", "annuler"] } } },
+				{ "name": "Delete Reservation", "request": { "method": "DELETE", "header": [], "url": { "raw": "{{baseUrl}}/api/reservations/1", "host": ["{{baseUrl}}"], "path": ["api", "reservations", "1"] } } },
+				{ "name": "Get By User", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/reservations/user/1", "host": ["{{baseUrl}}"], "path": ["api", "reservations", "user", "1"] } } },
+				{ "name": "Get Most Visited Films (Advanced)", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/reservations/stats/most-visited-films", "host": ["{{baseUrl}}"], "path": ["api", "reservations", "stats", "most-visited-films"] } } }
+			]
+		},
+		{
+			"name": "07. Paiements",
+			"item": [
+				{ "name": "Get All", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/paiements", "host": ["{{baseUrl}}"], "path": ["api", "paiements"] } } },
+				{ "name": "Create Paiement", "request": { "method": "POST", "header": [], "body": { "mode": "raw", "raw": "{\"reservationId\": 1, \"montant\": 30.0, \"modePaiement\": \"CARTE\"}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/api/paiements", "host": ["{{baseUrl}}"], "path": ["api", "paiements"] } } },
+				{ "name": "Get By ID", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/paiements/1", "host": ["{{baseUrl}}"], "path": ["api", "paiements", "1"] } } },
+				{ "name": "Get Statistics (Advanced)", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/paiements/statistics", "host": ["{{baseUrl}}"], "path": ["api", "paiements", "statistics"] } } },
+				{ "name": "Download Facture (PDF)", "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/paiements/1/facture", "host": ["{{baseUrl}}"], "path": ["api", "paiements", "1", "facture"] } } }
+			]
+		}
+	],
+	"variable": [
+		{ "key": "baseUrl", "value": "http://localhost:8060" },
+		{ "key": "token", "value": "" }
+	]
+}

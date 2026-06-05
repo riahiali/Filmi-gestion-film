@@ -3,11 +3,19 @@ server:
 
 spring:
   application:
-    name: eureka-server
+    name: eureka
 
 eureka:
+  instance:
+    hostname: localhost
   client:
     register-with-eureka: false
     fetch-registry: false
   server:
-    wait-time-in-ms-when-sync-empty: 0
+    enable-self-preservation: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

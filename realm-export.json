@@ -1,0 +1,103 @@
+{
+  "realm": "FILMI",
+  "enabled": true,
+  "displayName": "FILMI Cinema",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Full back-office access"
+      },
+      {
+        "name": "EMPLOYEE",
+        "description": "Operational access for cinema employees"
+      },
+      {
+        "name": "SPECTATEUR",
+        "description": "Authenticated customer access"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "filmi-client",
+      "name": "FILMI Frontend and Postman Client",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "http://localhost:8060/*",
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200",
+        "http://localhost:8060"
+      ]
+    },
+    {
+      "clientId": "api-gateway",
+      "name": "FILMI API Gateway",
+      "enabled": true,
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "secret": "api-gateway-secret",
+      "directAccessGrantsEnabled": false,
+      "standardFlowEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@filmi.local",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "username": "employee",
+      "email": "employee@filmi.local",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "employee123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "EMPLOYEE"
+      ]
+    },
+    {
+      "username": "spectateur",
+      "email": "spectateur@filmi.local",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "spectateur123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "SPECTATEUR"
+      ]
+    }
+  ]
+}

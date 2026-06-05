@@ -1,12 +1,17 @@
 package tn.esprit.filmi.reservationservice.services;
 
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import tn.esprit.filmi.reservationservice.config.KafkaTopicsConfig;
+import tn.esprit.filmi.reservationservice.clients.SeanceClient;
+import tn.esprit.filmi.reservationservice.config.RabbitMQConfig;
 import tn.esprit.filmi.reservationservice.models.Reservation;
 import tn.esprit.filmi.reservationservice.repository.ReservationRepository;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import java.util.List;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -18,10 +23,22 @@ public class ReservationService {
     @Autowired
     private RabbitTemplate rabbitTemplate;
 
+    @Autowired
+    private SeanceClient seanceClient;
+
+    @Autowired
+    private KafkaTemplate<String, String> kafkaTemplate;
+
     public Reservation ajouterReservation(Reservation res) {
+        if (res.getSeanceId() != null) {
+            seanceClient.getSeanceById(res.getSeanceId());
+        }
         res.setStatut("EN_ATTENTE");
         res.setDateReservation(LocalDate.now());
-        return repository.save(res);
+        Reservation saved = repository.save(res);
+        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE, RabbitMQConfig.ROUTING_CREATED, "Reservation created: " + saved.getId());
+        kafkaTemplate.send(KafkaTopicsConfig.RESERVATION_EVENTS, "RESERVATION_CREATED:" + saved.getId());
+        return saved;
     }
 
     public List<Reservation> toutesReservations() {
@@ -32,8 +49,13 @@ public class ReservationService {
         Reservation res = repository.findById(id).orElseThrow();
         res.setNomClient(nouvellesDonnees.getNomClient());
         res.setFilmId(nouvellesDonnees.getFilmId());
+        res.setSeanceId(nouvellesDonnees.getSeanceId());
+        res.setSpectateurId(nouvellesDonnees.getSpectateurId());
+        res.setNombrePlaces(nouvellesDonnees.getNombrePlaces());
         res.setMontant(nouvellesDonnees.getMontant());
-        return repository.save(res);
+        Reservation saved = repository.save(res);
+        kafkaTemplate.send(KafkaTopicsConfig.RESERVATION_EVENTS, "RESERVATION_UPDATED:" + saved.getId());
+        return saved;
     }
 
     public void supprimerReservationDefinitivement(Integer id) {
@@ -49,7 +71,8 @@ public class ReservationService {
         Reservation res = repository.findById(id).orElseThrow();
         res.setStatut("CONFIRMEE");
         Reservation saved = repository.save(res);
-        rabbitTemplate.convertAndSend("reservationExchange", "reservationConfirmee", "Reservation confirmée pour: " + res.getNomClient());
+        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE, RabbitMQConfig.ROUTING_CONFIRMED, "Reservation confirmed: " + res.getId());
+        kafkaTemplate.send(KafkaTopicsConfig.RESERVATION_EVENTS, "RESERVATION_CONFIRMED:" + saved.getId());
         return saved;
     }
 
@@ -57,6 +80,12 @@ public class ReservationService {
         Reservation res = repository.findById(id).orElseThrow();
         res.setStatut("ANNULEE");
         repository.save(res);
+        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE, RabbitMQConfig.ROUTING_CANCELLED, "Reservation cancelled: " + res.getId());
+        kafkaTemplate.send(KafkaTopicsConfig.RESERVATION_EVENTS, "RESERVATION_CANCELLED:" + res.getId());
+    }
+
+    public List<Reservation> getReservationsBySpectateur(Integer spectateurId) {
+        return repository.findBySpectateurId(spectateurId);
     }
 
     // Advanced Feature: Statistics for most visited films

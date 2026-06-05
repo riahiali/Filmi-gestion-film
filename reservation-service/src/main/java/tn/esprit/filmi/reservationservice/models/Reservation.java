@@ -12,6 +12,9 @@ public class Reservation {
 
     private String nomClient;
     private Integer filmId;
+    private Integer seanceId;
+    private Integer spectateurId;
+    private Integer nombrePlaces;
     private LocalDate dateReservation;
     private String statut; // EN_ATTENTE, CONFIRMEE, ANNULEE
     private Double montant;
@@ -25,6 +28,12 @@ public class Reservation {
     public void setNomClient(String nomClient) { this.nomClient = nomClient; }
     public Integer getFilmId() { return filmId; }
     public void setFilmId(Integer filmId) { this.filmId = filmId; }
+    public Integer getSeanceId() { return seanceId; }
+    public void setSeanceId(Integer seanceId) { this.seanceId = seanceId; }
+    public Integer getSpectateurId() { return spectateurId; }
+    public void setSpectateurId(Integer spectateurId) { this.spectateurId = spectateurId; }
+    public Integer getNombrePlaces() { return nombrePlaces; }
+    public void setNombrePlaces(Integer nombrePlaces) { this.nombrePlaces = nombrePlaces; }
     public LocalDate getDateReservation() { return dateReservation; }
     public void setDateReservation(LocalDate dateReservation) { this.dateReservation = dateReservation; }
     public String getStatut() { return statut; }

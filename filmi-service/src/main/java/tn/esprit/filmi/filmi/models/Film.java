@@ -9,45 +9,39 @@ public class Film {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String title;
+    private String titre;
 
     private String description;
 
-    private String director;
+    private Integer duree;
 
-    private String actors;
+    private String affiche;
 
-    private Integer  releaseYear;
+    private java.time.LocalDate dateSortie;
 
-    private Integer durationFilm;
+    private Integer categorieId;
 
-    private String language;
-
-    private String posterUrl;
-
-    private Integer categoryId;
+    private Double noteMoyenne;
 
     public Film() {}
 
-    public Film(Integer id, String title, String description, String director, String actors, Integer releaseYear, Integer durationFilm, String language, String posterUrl, Integer categoryId) {
+    public Film(Integer id, String titre, String description, Integer duree, String affiche, java.time.LocalDate dateSortie, Integer categorieId, Double noteMoyenne) {
         this.id = id;
-        this.title = title;
+        this.titre = titre;
         this.description = description;
-        this.director = director;
-        this.actors = actors;
-        this.releaseYear = releaseYear;
-        this.durationFilm = durationFilm;
-        this.language = language;
-        this.posterUrl = posterUrl;
-        this.categoryId = categoryId;
+        this.duree = duree;
+        this.affiche = affiche;
+        this.dateSortie = dateSortie;
+        this.categorieId = categorieId;
+        this.noteMoyenne = noteMoyenne;
     }
 
-    public String getTitle() {
-        return title;
+    public String getTitre() {
+        return titre;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setTitre(String titre) {
+        this.titre = titre;
     }
 
     public String getDescription() {
@@ -58,52 +52,28 @@ public class Film {
         this.description = description;
     }
 
-    public String getDirector() {
-        return director;
+    public Integer getDuree() {
+        return duree;
     }
 
-    public void setDirector(String director) {
-        this.director = director;
+    public void setDuree(Integer duree) {
+        this.duree = duree;
     }
 
-    public String getActors() {
-        return actors;
+    public String getAffiche() {
+        return affiche;
     }
 
-    public void setActors(String actors) {
-        this.actors = actors;
+    public void setAffiche(String affiche) {
+        this.affiche = affiche;
     }
 
-    public Integer getReleaseYear() {
-        return releaseYear;
+    public java.time.LocalDate getDateSortie() {
+        return dateSortie;
     }
 
-    public void setReleaseYear(Integer releaseYear) {
-        this.releaseYear = releaseYear;
-    }
-
-    public Integer getDurationFilm() {
-        return durationFilm;
-    }
-
-    public void setDurationFilm(Integer durationFilm) {
-        this.durationFilm = durationFilm;
-    }
-
-    public String getLanguage() {
-        return language;
-    }
-
-    public void setLanguage(String language) {
-        this.language = language;
-    }
-
-    public String getPosterUrl() {
-        return posterUrl;
-    }
-
-    public void setPosterUrl(String posterUrl) {
-        this.posterUrl = posterUrl;
+    public void setDateSortie(java.time.LocalDate dateSortie) {
+        this.dateSortie = dateSortie;
     }
 
     public void setId(Integer id) {
@@ -114,11 +84,19 @@ public class Film {
         return id;
     }
 
-    public Integer getCategoryId() {
-        return categoryId;
+    public Integer getCategorieId() {
+        return categorieId;
     }
 
-    public void setCategoryId(Integer categoryId) {
-        this.categoryId = categoryId;
+    public void setCategorieId(Integer categorieId) {
+        this.categorieId = categorieId;
+    }
+
+    public Double getNoteMoyenne() {
+        return noteMoyenne;
+    }
+
+    public void setNoteMoyenne(Double noteMoyenne) {
+        this.noteMoyenne = noteMoyenne;
     }
 }

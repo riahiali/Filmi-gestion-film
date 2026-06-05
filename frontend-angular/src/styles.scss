@@ -1,0 +1,92 @@
+// Design System Variables
+$primary: #6366F1;
+$primary-hover: #4F46E5;
+$secondary: #8B5CF6;
+$success: #22C55E;
+$warning: #F59E0B;
+$danger: #EF4444;
+
+// Dark Theme Colors
+$bg-dark: #0F172A;
+$card-dark: #1E293B;
+$text-dark: #F8FAFC;
+$text-muted-dark: #94A3B8;
+$border-dark: #334155;
+
+// Light Theme Colors (Optional but required for Theme Toggle)
+$bg-light: #F8FAFC;
+$card-light: #FFFFFF;
+$text-light: #0F172A;
+$text-muted-light: #64748B;
+$border-light: #E2E8F0;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #{$primary};
+  --primary-hover: #{$primary-hover};
+  --secondary: #{$secondary};
+  --success: #{$success};
+  --warning: #{$warning};
+  --danger: #{$danger};
+  
+  --bg: #{$bg-dark};
+  --card: #{$card-dark};
+  --text: #{$text-dark};
+  --text-muted: #{$text-muted-dark};
+  --border: #{$border-dark};
+  
+  font-family: 'Inter', sans-serif;
+}
+
+body.light-theme {
+  --bg: #{$bg-light};
+  --card: #{$card-light};
+  --text: #{$text-light};
+  --text-muted: #{$text-muted-light};
+  --border: #{$border-light};
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

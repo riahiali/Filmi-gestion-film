@@ -5,28 +5,26 @@ import tn.esprit.filmi.filmi.models.Film;
 public class FilmWithCategoryDTO {
 
     private Integer id;
-    private String title;
+    private String titre;
     private String description;
-    private String director;
-    private String actors;
-    private Integer releaseYear;
-    private Integer durationFilm;
-    private String language;
-    private String posterUrl;
+    private Integer duree;
+    private String affiche;
+    private java.time.LocalDate dateSortie;
+    private Integer categorieId;
+    private Double noteMoyenne;
     private CategoryDTO category;
 
     public FilmWithCategoryDTO() {}
 
     public FilmWithCategoryDTO(Film film, CategoryDTO category) {
         this.id = film.getId();
-        this.title = film.getTitle();
+        this.titre = film.getTitre();
         this.description = film.getDescription();
-        this.director = film.getDirector();
-        this.actors = film.getActors();
-        this.releaseYear = film.getReleaseYear();
-        this.durationFilm = film.getDurationFilm();
-        this.language = film.getLanguage();
-        this.posterUrl = film.getPosterUrl();
+        this.duree = film.getDuree();
+        this.affiche = film.getAffiche();
+        this.dateSortie = film.getDateSortie();
+        this.categorieId = film.getCategorieId();
+        this.noteMoyenne = film.getNoteMoyenne();
         this.category = category;
     }
 
@@ -38,12 +36,12 @@ public class FilmWithCategoryDTO {
         this.id = id;
     }
 
-    public String getTitle() {
-        return title;
+    public String getTitre() {
+        return titre;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setTitre(String titre) {
+        this.titre = titre;
     }
 
     public String getDescription() {
@@ -54,52 +52,44 @@ public class FilmWithCategoryDTO {
         this.description = description;
     }
 
-    public String getDirector() {
-        return director;
+    public Integer getDuree() {
+        return duree;
     }
 
-    public void setDirector(String director) {
-        this.director = director;
+    public void setDuree(Integer duree) {
+        this.duree = duree;
     }
 
-    public String getActors() {
-        return actors;
+    public String getAffiche() {
+        return affiche;
     }
 
-    public void setActors(String actors) {
-        this.actors = actors;
+    public void setAffiche(String affiche) {
+        this.affiche = affiche;
     }
 
-    public Integer getReleaseYear() {
-        return releaseYear;
+    public java.time.LocalDate getDateSortie() {
+        return dateSortie;
     }
 
-    public void setReleaseYear(Integer releaseYear) {
-        this.releaseYear = releaseYear;
+    public void setDateSortie(java.time.LocalDate dateSortie) {
+        this.dateSortie = dateSortie;
     }
 
-    public Integer getDurationFilm() {
-        return durationFilm;
+    public Integer getCategorieId() {
+        return categorieId;
     }
 
-    public void setDurationFilm(Integer durationFilm) {
-        this.durationFilm = durationFilm;
+    public void setCategorieId(Integer categorieId) {
+        this.categorieId = categorieId;
     }
 
-    public String getLanguage() {
-        return language;
+    public Double getNoteMoyenne() {
+        return noteMoyenne;
     }
 
-    public void setLanguage(String language) {
-        this.language = language;
-    }
-
-    public String getPosterUrl() {
-        return posterUrl;
-    }
-
-    public void setPosterUrl(String posterUrl) {
-        this.posterUrl = posterUrl;
+    public void setNoteMoyenne(Double noteMoyenne) {
+        this.noteMoyenne = noteMoyenne;
     }
 
     public CategoryDTO getCategory() {
